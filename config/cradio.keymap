@@ -214,6 +214,26 @@
             layers = <0 8>;
         };
 
+        cmd_space {
+            bindings = <&kp LG(SPACE)>;
+            key-positions = <30 32>;
+            layers = <0 8>;
+        };
+
+        prev_tab {
+            bindings = <&kp LC(LS(TAB))>;
+            key-positions = <3 4>;
+            layers = <0 8>;
+            require-prior-idle-ms = <150>;
+        };
+
+        next_tab {
+            bindings = <&kp LC(TAB)>;
+            key-positions = <8 9>;
+            layers = <0 8>;
+            require-prior-idle-ms = <150>;
+        };
+
         clear_profile {
             bindings = <&bt BT_CLR>;
             key-positions = <25 5>;
