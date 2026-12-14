@@ -119,12 +119,6 @@
             require-prior-idle-ms = <500>;
         };
 
-        Password {
-            bindings = <&pw>;
-            key-positions = <3 1>;
-            layers = <0>;
-        };
-
         qwerty {
             bindings = <&to 8>;
             key-positions = <31 32>;
@@ -278,65 +272,11 @@
     };
 
     macros {
-        pw: password {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp N0 &kp N8 &kp N2 &kp N9 &kp N2 &kp N4 &kp ENTER>;
-            label = "PASSWORD";
-            wait-ms = <1>;
-            tap-ms = <1>;
-        };
-
         elphelt_ult_left: elphelt_ult {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp D &kp S &kp A &kp D &kp K>;
             label = "ELPHELT_ULT";
-        };
-
-        faith_wifi: faith_wifi {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp S &kp N2 &kp N0 &kp N2 &kp N3 &kp N1 &kp N0 &kp N0 &kp N6 &kp N0 &kp N2 &kp TAB &kp LS(M) &kp E &kp N &kp D &kp E &kp Z &kp N0 &kp N9 &kp N0 &kp N5 &kp ENTER>;
-            label = "FAITH_WIFI";
-            tap-ms = <1>;
-            wait-ms = <1>;
-        };
-
-        student_email: student_email {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp S &kp N2 &kp N0 &kp N2 &kp N3 &kp N1 &kp N0 &kp N0 &kp N6 &kp N0 &kp N2 &kp AT &kp F &kp I &kp R &kp S &kp T &kp A &kp S &kp I &kp A &kp DOT &kp E &kp D &kp U &kp DOT &kp P &kp H>;
-            label = "STUDENT_EMAIL";
-            wait-ms = <1>;
-            tap-ms = <1>;
-        };
-
-        mobile_number: mobile_number {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp N0 &kp N9 &kp N7 &kp N6 &kp N3 &kp N2 &kp N7 &kp N0 &kp N1 &kp N3 &kp N8>;
-            label = "MOBILE_NUMBER";
-            wait-ms = <1>;
-            tap-ms = <1>;
-        };
-
-        personal_email: personal_email {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp C &kp H &kp A &kp M &kp M &kp E &kp N &kp D &kp E &kp Z &kp N9 &kp N2 &kp N9 &kp N0 &kp N5 &kp AT &kp G &kp M &kp A &kp I &kp L &kp DOT &kp C &kp O &kp M>;
-            label = "PERSONAL_EMAIL";
-            wait-ms = <1>;
-            tap-ms = <1>;
-        };
-
-        stein: stein {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LS(S) &kp T &kp E &kp I &kp N &kp S &kp SEMI &kp LS(G) &kp A &kp T &kp E &kp N2 &kp N0 &kp N1 &kp N0>;
-            label = "STEIN";
-            wait-ms = <1>;
-            tap-ms = <1>;
         };
 
         select_line: select_line {
@@ -393,24 +333,6 @@
             tap-ms = <10>;
         };
 
-        mendez_charl: mendez_charl {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LS(M) &kp E &kp N &kp D &kp E &kp Z &kp COMMA &kp SPACE &kp LS(C) &kp H &kp A &kp R &kp L &kp SPACE &kp LS(E) &kp M &kp M &kp A &kp N &kp U &kp E &kp L &kp SPACE &kp LS(E) &kp DOT>;
-            label = "MENDEZ_CHARL";
-            wait-ms = <1>;
-            tap-ms = <1>;
-        };
-
-        charl_mendez: charl_mendez {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LS(C) &kp H &kp A &kp R &kp L &kp SPACE &kp LS(E) &kp M &kp M &kp A &kp N &kp U &kp E &kp L &kp SPACE &kp LS(E) &kp DOT &kp SPACE &kp LS(M) &kp E &kp N &kp D &kp E &kp Z>;
-            label = "CHARL_MENDEZ";
-            wait-ms = <1>;
-            tap-ms = <1>;
-        };
-
         elphelt_ult_right: elphelt_ult_right {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -424,10 +346,10 @@
 
         Base {
             bindings = <
-  &kp Q                   &kp W              &kp F                 &kp P                 &kp B           &kp J                  &kp L                   &kp U                   &kp Y                       &kp BACKSPACE
-  &hrm_left LEFT_SHIFT A  &hrm_left LCTRL R  &hrm_left LEFT_ALT S  &hrm_left LEFT_GUI T  &kp G           &kp M                  &hrm_right RIGHT_GUI N  &hrm_right RIGHT_ALT E  &hrm_right RIGHT_CONTROL I  &hrm_right RIGHT_SHIFT O
-  &kp Z                   &kp X              &kp C                 &kp D                 &kp V           &kp K                  &kp H                   &kp COMMA               &kp PERIOD                  &kp SLASH
-                                                                   &kp SPACE             &mo_kp 2 ESC    &mt RIGHT_SHIFT ENTER  &mo_tog 1 6
+  &kp B  &kp L  &kp D  &kp C      &kp V           &kp J                  &kp Y        &kp O      &kp U       &kp BACKSPACE
+  &kp N  &kp R  &kp T  &kp S      &kp G           &kp P                  &kp H        &kp A      &kp E       &kp I
+  &kp X  &kp Q  &kp M  &kp W      &kp Z           &kp K                  &kp F        &kp COMMA  &kp PERIOD  &kp SLASH
+                       &kp SPACE  &mo_kp 2 ESC    &mt RIGHT_SHIFT ENTER  &mo_tog 1 6
             >;
         };
 
@@ -487,10 +409,10 @@
 
         Macros {
             bindings = <
-  &kp LA(LC(LG(L)))  &kp RG(RA(F5))  &none       &none          &kp LA(LC(LG(S)))    &none          &none           &none           &none            &none
-  &color_picker      &ss_save        &ss_copy    &kp LC(LG(T))  &kp LA(LC(LG(D)))    &none          &none           &none           &none            &none
-  &kp RG(RA(X))      &kp LG(N1)      &kp LG(N2)  &kp LG(N5)     &kp LA(LC(LG(R)))    &faith_wifi    &mobile_number  &student_email  &personal_email  &stein
-                                                 &kp SPACE      &kp LG(BACKSPACE)    &mendez_charl  &charl_mendez
+  &kp LA(LC(LG(L)))  &kp RG(RA(F5))  &none       &none          &kp LA(LC(LG(S)))    &none  &none  &none  &none  &none
+  &color_picker      &ss_save        &ss_copy    &kp LC(LG(T))  &kp LA(LC(LG(D)))    &none  &none  &none  &none  &none
+  &kp RG(RA(X))      &kp LG(N1)      &kp LG(N2)  &kp LG(N5)     &kp LA(LC(LG(R)))    &none  &none  &none  &none  &none
+                                                 &kp SPACE      &kp LG(BACKSPACE)    &none  &none
             >;
         };
 
