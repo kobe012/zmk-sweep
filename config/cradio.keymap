@@ -45,6 +45,19 @@
             hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31>;
         };
 
+        // tap = Space, hold = Cmd. balanced + prior-idle so fast typing never fires Cmd
+        spc_cmd: spc_cmd {
+            compatible = "zmk,behavior-hold-tap";
+            label = "SPACE_CMD";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <U_TAPPING_TERM>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <125>;
+            flavor = "balanced";
+        };
+
         hrm_left: hrm_left {
             compatible = "zmk,behavior-hold-tap";
             label = "Homerow Mods Left";
@@ -192,6 +205,12 @@
         right {
             bindings = <&kp RIGHT>;
             key-positions = <15 5>;
+            layers = <0 8>;
+        };
+
+        caps_lock {
+            bindings = <&kp CAPS>;
+            key-positions = <30 31>;
             layers = <0 8>;
         };
 
@@ -349,7 +368,7 @@
   &kp B  &kp L  &kp D  &kp C      &kp V           &kp J                  &kp Y        &kp O      &kp U       &kp BACKSPACE
   &kp N  &kp R  &kp T  &kp S      &kp G           &kp P                  &kp H        &kp A      &kp E       &kp I
   &kp X  &kp Q  &kp M  &kp W      &kp Z           &kp K                  &kp F        &kp COMMA  &kp PERIOD  &kp SLASH
-                       &kp SPACE  &mo_kp 2 ESC    &mt RIGHT_SHIFT ENTER  &mo_tog 1 6
+                       &spc_cmd LEFT_GUI SPACE  &mo_kp 2 ESC    &mt RIGHT_SHIFT ENTER  &mo_tog 1 6
             >;
         };
 
@@ -421,7 +440,7 @@
   &kp Q  &kp W  &kp E  &kp R      &kp T           &kp Y                  &kp U        &kp I      &kp O    &kp P
   &kp A  &kp S  &kp D  &kp F      &kp G           &kp H                  &kp J        &kp K      &kp L    &kp BACKSPACE
   &kp Z  &kp X  &kp C  &kp V      &kp B           &kp N                  &kp M        &kp COMMA  &kp DOT  &kp FSLH
-                       &kp SPACE  &mo_kp 2 ESC    &mt RIGHT_SHIFT ENTER  &mo_tog 1 6
+                       &spc_cmd LEFT_GUI SPACE  &mo_kp 2 ESC    &mt RIGHT_SHIFT ENTER  &mo_tog 1 6
             >;
         };
 
