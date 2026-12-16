@@ -45,7 +45,7 @@
             hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31>;
         };
 
-        // tap = Space, hold = Cmd. balanced + prior-idle so fast typing never fires Cmd
+        // Space/Cmd and Backspace/Caps (Raycast hyper). balanced + prior-idle so fast typing never fires the hold
 
         spc_cmd: spc_cmd {
             compatible = "zmk,behavior-hold-tap";
@@ -206,12 +206,6 @@
         right {
             bindings = <&kp RIGHT>;
             key-positions = <15 5>;
-            layers = <0 8>;
-        };
-
-        caps_lock {
-            bindings = <&kp CAPS>;
-            key-positions = <30 31>;
             layers = <0 8>;
         };
 
@@ -386,7 +380,7 @@
 
         Base {
             bindings = <
-  &kp B  &kp L  &kp D  &kp C                    &kp V           &kp J                  &kp Y        &kp O      &kp U       &kp BACKSPACE
+  &kp B  &kp L  &kp D  &kp C                    &kp V           &kp J                  &kp Y        &kp O      &kp U       &spc_cmd CAPS BACKSPACE
   &kp N  &kp R  &kp T  &kp S                    &kp G           &kp P                  &kp H        &kp A      &kp E       &kp I
   &kp X  &kp Q  &kp M  &kp W                    &kp Z           &kp K                  &kp F        &kp COMMA  &kp PERIOD  &kp SLASH
                        &spc_cmd LEFT_GUI SPACE  &mo_kp 2 ESC    &mt RIGHT_SHIFT ENTER  &mo_tog 1 6
@@ -459,7 +453,7 @@
         QWERTY {
             bindings = <
   &kp Q  &kp W  &kp E  &kp R                    &kp T           &kp Y                  &kp U        &kp I      &kp O    &kp P
-  &kp A  &kp S  &kp D  &kp F                    &kp G           &kp H                  &kp J        &kp K      &kp L    &kp BACKSPACE
+  &kp A  &kp S  &kp D  &kp F                    &kp G           &kp H                  &kp J        &kp K      &kp L    &spc_cmd CAPS BACKSPACE
   &kp Z  &kp X  &kp C  &kp V                    &kp B           &kp N                  &kp M        &kp COMMA  &kp DOT  &kp FSLH
                        &spc_cmd LEFT_GUI SPACE  &mo_kp 2 ESC    &mt RIGHT_SHIFT ENTER  &mo_tog 1 6
             >;
