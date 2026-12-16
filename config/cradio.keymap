@@ -173,6 +173,20 @@
             layers = <0 8>;
         };
 
+        hyper_tab {
+            bindings = <&hyper_tab>;
+            key-positions = <11 12>;
+            layers = <0 8>;
+            require-prior-idle-ms = <150>;
+        };
+
+        ctrl_v {
+            bindings = <&kp LC(V)>;
+            key-positions = <12 13>;
+            layers = <0 8>;
+            require-prior-idle-ms = <150>;
+        };
+
         low_you {
             bindings = <&low_you>;
             key-positions = <7 8>;
@@ -320,6 +334,16 @@
             label = "SELECT_LINE";
             wait-ms = <10>;
             tap-ms = <10>;
+        };
+
+        // Caps (Raycast hyper) down -> Tab -> Caps up, so Tab never beats Caps
+        hyper_tab: hyper_tab {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp CAPS>, <&macro_tap &kp TAB>, <&macro_release &kp CAPS>;
+            label = "HYPER_TAB";
+            wait-ms = <30>;
+            tap-ms = <30>;
         };
 
         low_you: low_you {
