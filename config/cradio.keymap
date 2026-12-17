@@ -134,6 +134,11 @@
         };
 
 
+        roblox {
+            bindings = <&to 15>;
+            key-positions = <31 32>;
+        };
+
         base {
             bindings = <&to 0>;
             key-positions = <30 33>;
