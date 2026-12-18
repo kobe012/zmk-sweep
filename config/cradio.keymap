@@ -176,12 +176,19 @@
 
         hyper_tab {
             bindings = <&hyper_tab>;
+            key-positions = <11 12>;
+            layers = <0>;
+            require-prior-idle-ms = <150>;
+        };
+
+        // macOS "Move left/right a space" = Ctrl+H / Ctrl+L on this Mac
+        desktop_left {
+            bindings = <&kp LC(H)>;
             key-positions = <10 11>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
 
-        // macOS "Move right a space" = Ctrl+L on this Mac
         desktop_right {
             bindings = <&kp LC(L)>;
             key-positions = <18 19>;
